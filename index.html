@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Range Reader — NL Hold'em Trainer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="suit-deco">♠</span>
+      <h1 class="app-title">RANGE READER</h1>
+    </div>
+    <div id="stage-badge" class="stage-badge">SELECT RANGE</div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ── BOARD ──────────────────────────────────── -->
+    <section class="section board-section">
+      <div class="section-label">BOARD</div>
+
+      <div id="board-cards" class="board-cards">
+        <div class="board-placeholder">♣ Generate a flop to begin your drill</div>
+      </div>
+
+      <div id="reveal-legend" class="reveal-legend hidden"></div>
+
+      <div class="board-controls">
+        <button id="btn-generate-flop" class="btn btn-primary">Generate Flop</button>
+        <button id="btn-deal-turn"     class="btn btn-secondary" disabled>Deal Turn</button>
+        <button id="btn-deal-river"    class="btn btn-secondary" disabled>Deal River</button>
+        <button id="btn-reveal"        class="btn btn-reveal"    disabled>Reveal Interaction</button>
+        <button id="btn-new-drill"     class="btn btn-ghost">New Drill</button>
+      </div>
+    </section>
+
+    <!-- ── RANGE SELECTION ────────────────────────── -->
+    <section class="section range-section">
+      <div class="section-label">SELECT RANGE</div>
+
+      <!-- Preset buttons — each wrapped with an edit pencil -->
+      <div class="range-buttons" id="range-buttons">
+        <div class="range-btn-group"><button class="range-btn" data-range="UTG">UTG Open</button><button class="range-btn-edit" data-edit="UTG" title="Edit">&#9998;</button></div>
+        <div class="range-btn-group"><button class="range-btn" data-range="MP">MP Open</button><button class="range-btn-edit" data-edit="MP" title="Edit">&#9998;</button></div>
+        <div class="range-btn-group"><button class="range-btn" data-range="CO">CO Open</button><button class="range-btn-edit" data-edit="CO" title="Edit">&#9998;</button></div>
+        <div class="range-btn-group"><button class="range-btn" data-range="BTN">BTN Open</button><button class="range-btn-edit" data-edit="BTN" title="Edit">&#9998;</button></div>
+        <div class="range-btn-group"><button class="range-btn" data-range="SB">SB Open</button><button class="range-btn-edit" data-edit="SB" title="Edit">&#9998;</button></div>
+        <div class="range-btn-group"><button class="range-btn" data-range="BB vs BTN">BB vs BTN</button><button class="range-btn-edit" data-edit="BB vs BTN" title="Edit">&#9998;</button></div>
+        <button class="range-btn range-btn-custom" data-range="custom" id="btn-custom">+ New</button>
+      </div>
+
+      <!-- Edit / build mode toolbar -->
+      <div id="custom-controls" class="custom-controls hidden">
+        <div class="custom-toolbar">
+          <input type="text" id="range-name-input" class="range-name-input" placeholder="Range name…" maxlength="32" spellcheck="false">
+          <button id="btn-save-custom"   class="btn btn-primary btn-sm">Save</button>
+          <button id="btn-cancel-custom" class="btn btn-ghost btn-sm">Cancel</button>
+        </div>
+        <span class="custom-hint">Click matrix cells to add / remove hands</span>
+      </div>
+
+      <div id="range-stats" class="range-stats"></div>
+
+      <!-- Saved ranges list -->
+      <div id="saved-ranges-section" class="saved-ranges-section hidden">
+        <div class="saved-ranges-header">
+          <span>SAVED RANGES</span>
+          <span id="saved-count" class="saved-count"></span>
+        </div>
+        <div id="saved-ranges-list" class="saved-ranges-list"></div>
+      </div>
+    </section>
+
+    <!-- ── HAND MATRIX ────────────────────────────── -->
+    <section class="section matrix-section">
+      <div class="section-label">HAND MATRIX
+        <span class="matrix-legend-inline">
+          <span class="ml-pair">■ Pair</span>
+          <span class="ml-suited">■ Suited</span>
+          <span class="ml-offsuit">■ Offsuit</span>
+        </span>
+      </div>
+
+      <div class="matrix-wrapper">
+        <div id="hand-matrix" class="hand-matrix"></div>
+      </div>
+
+      <div class="matrix-controls">
+        <button id="btn-select-all-range" class="btn btn-ghost btn-sm">Select All</button>
+        <button id="btn-clear-selection"  class="btn btn-ghost btn-sm">Clear</button>
+        <div id="selection-count" class="selection-count">0 selected</div>
+      </div>
+    </section>
+
+    <!-- ── CLASSIFY / BUCKETS ─────────────────────── -->
+    <section class="section buckets-section" id="buckets-section" style="display:none">
+      <div class="section-label" id="buckets-label">CLASSIFY HANDS</div>
+      <div class="bucket-hint">Select hands in matrix → click a bucket to assign</div>
+      <div id="bucket-buttons" class="bucket-buttons"></div>
+      <div id="bucket-panels"  class="bucket-panels"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
